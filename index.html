@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Quetru Ltda.</title>
+<meta name="description" content="Quetru Ltda. — empresa chilena de tecnología y servicios médicos. Frutillar, Región de Los Lagos.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Quetru Ltda.">
+<meta property="og:description" content="Empresa chilena de tecnología y servicios médicos. Frutillar, Región de Los Lagos.">
+<meta property="og:url" content="https://quetru.cl">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b0d0e'/%3E%3Crect x='10' y='10' width='12' height='12' fill='%23e6e6e6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script>
+  (function(){
+    try{
+      var s = localStorage.getItem('quetru-theme');
+      if(s === 'light' || s === 'dark') document.documentElement.setAttribute('data-theme', s);
+    }catch(e){}
+  })();
+</script>
+<style>
+  :root, :root[data-theme="dark"]{
+    --bg:#0b0d0e;
+    --fg:#e6e6e6;
+    --fg-dim:#8a8f92;
+    --fg-mute:#5a5f62;
+    --line:#1e2326;
+    --line-2:#2a3034;
+  }
+  :root[data-theme="light"]{
+    --bg:#f7f6f3;
+    --fg:#15181a;
+    --fg-dim:#4a5054;
+    --fg-mute:#878b8e;
+    --line:#e2ddd1;
+    --line-2:#cfc9ba;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme]){
+      --bg:#f7f6f3;
+      --fg:#15181a;
+      --fg-dim:#4a5054;
+      --fg-mute:#878b8e;
+      --line:#e2ddd1;
+      --line-2:#cfc9ba;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--fg);font-family:'JetBrains Mono',ui-monospace,Menlo,Consolas,monospace;font-size:14px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line-2)}
+  a:hover{color:var(--fg);border-bottom-color:var(--fg-dim)}
+  .wrap{max-width:560px;margin:0 auto;padding:0 24px;min-height:100vh;display:flex;flex-direction:column;justify-content:space-between}
+  main{padding-top:18vh}
+  h1{font-size:22px;font-weight:700;margin:0 0 4px;letter-spacing:-.01em;color:var(--fg)}
+  .tag{color:var(--fg-mute);font-size:12px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:40px}
+  p{color:var(--fg-dim);margin:0 0 18px;max-width:56ch}
+  .block{border-left:1px solid var(--line-2);padding:2px 0 2px 16px;margin:32px 0}
+  .block .k{color:var(--fg-mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+  .block .v{color:var(--fg);font-size:14px}
+  .block .v .dim{color:var(--fg-dim)}
+  footer{padding:24px 0 32px;color:var(--fg-mute);font-size:11px;display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:64px}
+  .theme-toggle{background:none;border:1px solid var(--line-2);color:var(--fg-mute);font:inherit;font-size:11px;padding:4px 8px;cursor:pointer;line-height:1}
+  .theme-toggle:hover{color:var(--fg);border-color:var(--fg-dim)}
+  @media (max-width:520px){main{padding-top:12vh}h1{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <main>
+    <h1>Quetru<span style="color:var(--fg-mute)"> Ltda.</span></h1>
+    <div class="tag">// empresa de tecnología y servicios médicos</div>
+
+    <p>Quetru es una empresa chilena dedicada al desarrollo de tecnología y servicios en el ámbito de la salud. Opera desde Frutillar, Región de Los Lagos, desde 2022.</p>
+
+    <div class="block">
+      <span class="k">proyecto actual</span>
+      <span class="v"><a href="https://eunosia.cl">Eunosia</a> <span class="dim">— inteligencia artificial para medicina de urgencia</span></span>
+    </div>
+
+    <div class="block">
+      <span class="k">contacto</span>
+      <span class="v"><a href="mailto:contacto@quetru.cl">contacto@quetru.cl</a></span>
+    </div>
+
+    <div class="block">
+      <span class="k">ubicación</span>
+      <span class="v">Frutillar, Región de Los Lagos <span class="dim">· Chile</span></span>
+    </div>
+  </main>
+
+  <footer>
+    <div>© 2026 Quetru Ltda.</div>
+    <button class="theme-toggle" id="themeToggle" aria-label="Cambiar tema" title="Cambiar tema">◐</button>
+  </footer>
+
+</div>
+
+<script>
+  (function(){
+    var root = document.documentElement;
+    var btn  = document.getElementById('themeToggle');
+    function effective(){
+      var t = root.getAttribute('data-theme');
+      return t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+    }
+    function paint(){ btn.textContent = effective() === 'dark' ? '◐' : '◑'; }
+    paint();
+    btn.addEventListener('click', function(){
+      var next = effective() === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem('quetru-theme', next); }catch(e){}
+      paint();
+    });
+    matchMedia('(prefers-color-scheme: light)').addEventListener('change', function(){
+      if(!root.getAttribute('data-theme')) paint();
+    });
+  })();
+</script>
+</body>
+</html>
