@@ -59,7 +59,8 @@
   p{color:var(--fg-dim);margin:0 0 18px;max-width:56ch}
   .block{border-left:1px solid var(--line-2);padding:2px 0 2px 16px;margin:32px 0}
   .block .k{color:var(--fg-mute);font-size:11px;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
-  .block .v{color:var(--fg);font-size:14px}
+  .block .v{color:var(--fg);font-size:14px;display:block}
+  .block .v + .v{margin-top:8px}
   .block .v .dim{color:var(--fg-dim)}
   footer{padding:24px 0 32px;color:var(--fg-mute);font-size:11px;display:flex;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:64px}
   .theme-toggle{background:none;border:1px solid var(--line-2);color:var(--fg-mute);font:inherit;font-size:11px;padding:4px 8px;cursor:pointer;line-height:1}
@@ -77,8 +78,9 @@
     <p>Quetru es una empresa chilena dedicada al desarrollo de tecnología y servicios en el ámbito de la salud. Opera desde Frutillar, Región de Los Lagos, desde 2019.</p>
 
     <div class="block">
-      <span class="k">proyecto actual</span>
+      <span class="k">proyectos actuales</span>
       <span class="v"><a href="https://eunosia.cl">Eunosia</a> <span class="dim">— inteligencia artificial para medicina de urgencia</span></span>
+      <span class="v"><a href="https://newtri.cl">Newtri</a> <span class="dim">— nutrición clínica asistida por inteligencia artificial</span></span>
     </div>
 
     <div class="block">
